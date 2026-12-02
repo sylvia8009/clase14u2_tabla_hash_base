@@ -11,6 +11,7 @@ public class TablaHashBasica {
         // TODO 1: Recorrer cada caracter de 'clave' con un ciclo for,
         // sumar su valor numerico (clave.charAt(i)) y retornar Math.abs(suma) % capacidad.
         // Referencia: Diapositiva 13 (Funcion Hash para claves String).
+        if (clave == null) return 0;
         int suma = 0;
         for (int i = 0; i < clave.length(); i++) {
             suma += clave.charAt(i);
@@ -23,6 +24,7 @@ public class TablaHashBasica {
         // Si tabla[indice] ya tiene un dato con otra clave, mostrar un aviso corto de colision.
         // Guardar new EntradaHash(clave, valor) en tabla[indice].
         // Referencia: Diapositiva 14 (Metodo insertar).
+        if (clave == null) return;
         int indice = calcularIndice(clave);
         if (tabla[indice] != null && !tabla[indice].clave.equals(clave)) {
             System.out.println("Aviso de colision en indice " + indice + ": se sobrescribe '" + tabla[indice].clave + "' con '" + clave + "'");
@@ -36,6 +38,7 @@ public class TablaHashBasica {
         // Si tabla[indice] != null y tabla[indice].clave.equals(clave), retornar tabla[indice].valor.
         // En caso contrario, retornar null.
         // Referencia: Diapositiva 15 (Metodo buscar en O(1)).
+        if (clave == null) return null;
         int indice = calcularIndice(clave);
         if (tabla[indice] != null && tabla[indice].clave.equals(clave)) {
             return tabla[indice].valor;
@@ -49,6 +52,7 @@ public class TablaHashBasica {
         // Si tabla[indice] != null y tabla[indice].clave.equals(clave),
         // asignar tabla[indice] = null y retornar true. Si no existe, retornar false.
         // Referencia: Diapositiva 16 (Metodo eliminar).
+        if (clave == null) return false;
         int indice = calcularIndice(clave);
         if (tabla[indice] != null && tabla[indice].clave.equals(clave)) {
             tabla[indice] = null;
